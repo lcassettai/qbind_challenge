@@ -1,0 +1,17 @@
+DROP TABLE IF EXISTS `vat_numbers`;
+
+CREATE TABLE IF NOT EXISTS `vat_numbers` (
+  `id` INT(11) NOT NULL AUTO_INCREMENT,
+  `original` VARCHAR(128) NOT NULL,
+  `status` ENUM('VALID', 'INVALID', 'CORRECTED') NOT NULL,
+  `corrected` VARCHAR(128) NULL,
+  `error` VARCHAR(256) NULL,
+  `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+INSERT INTO `vat_numbers` (`original`, `status`, `corrected`, `error`) VALUES
+('DE123456789', 'INVALID', NULL, 'Invalid format'),
+('FR987654321', 'INVALID', NULL, 'Invalid format'),
+('IT12345678901', 'VALID', NULL, NULL),
+('12322789012', 'CORRECTED','IT12322789012', NULL)
